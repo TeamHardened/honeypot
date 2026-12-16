@@ -1,13 +1,15 @@
 # Honeypots — Cowrie and OpenCanary as projects
 
-A honeypot is a service nobody legitimate uses, so everyone who connects to it is probing. This directory holds two, ready to run as [projects](../../roles/projects/README.md) of this playbook:
+A honeypot is a service nobody legitimate uses, so everyone who connects to it is probing. This repository holds two, ready to run as [TeamHardened projects 🡽](https://codefloe.com/TeamHardened/TeamHardened/src/branch/master/roles/projects/README.md) or with Docker Compose:
 
 - **[Cowrie](cowrie/)**, an SSH honeypot, **on the internet**: it accepts logins with guessed passwords and records what attackers type. Its visitors get banned from the real services (CrowdSec), and a daily digest shows what came in.
 - **[OpenCanary](opencanary/)**, a **tripwire on your VPN or LAN**: a few services an intruder's port scan looks for (FTP, a web login page, MySQL, Redis, RDP). Nothing legitimate ever connects, so every touch raises an alert at once.
 
-Why they are built the way they are: [docs/design/honeypot-plan.md](../../docs/design/honeypot-plan.md).
+Why they are built the way they are: [docs/design/honeypot-plan.md 🡽](https://codefloe.com/TeamHardened/TeamHardened/src/branch/master/docs/design/honeypot-plan.md).
 
 ---
+
+> **About this repository.** A hardened baseline for two honeypots, Cowrie and OpenCanary, usable on its own on any host with Docker or Podman. It is one of the samples of [TeamHardened 🡽](https://codefloe.com/TeamHardened/TeamHardened), which runs it as a rootless project in an account of its own, with firewall rules for that account and updates that roll back on failure; nothing here needs it. Versions are tagged (`v1.0.0`, …) and listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Before you run one
 
@@ -69,7 +71,7 @@ Inside the Compose files, every setting that matters has a comment: why **Cowrie
 
 ## What it costs
 
-About 90 MB of memory for Cowrie (with its account's networking) and 60 MB for OpenCanary on Podman, plus a rootless Docker daemon per project on Docker ([REQUIREMENTS.md](../../REQUIREMENTS.md#what-each-project-costs)). OpenCanary's image is about 1.2 GB, stored twice (the pull account's copy and the project's).
+About 90 MB of memory for Cowrie (with its account's networking) and 60 MB for OpenCanary on Podman, plus a rootless Docker daemon per project on Docker ([REQUIREMENTS.md 🡽](https://codefloe.com/TeamHardened/TeamHardened/src/branch/master/REQUIREMENTS.md#what-each-project-costs)). OpenCanary's image is about 1.2 GB, stored twice (the pull account's copy and the project's).
 
 ## Check it yourself
 
