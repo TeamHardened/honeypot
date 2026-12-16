@@ -77,10 +77,17 @@ services:
       - -c
       - >-
         while :; do
-        find /var/lib/cowrie/tty /var/lib/cowrie/downloads -type f -mtime +$$RETENTION_DAYS -delete 2>/dev/null;
+        find /cowrie-var/lib/cowrie/tty /cowrie-var/lib/cowrie/downloads -type f -mtime +$$RETENTION_DAYS -delete 2>/dev/null;
         sleep 86400; done
+    # Cowrie fills the empty volume with its image's var/ (lib/cowrie/tty
+    # and downloads among it) when it first mounts it; the engine copies an
+    # image's files into an empty volume at the first mount only. So this
+    # starts after Cowrie, and mounts it where busybox has no files of its
+    # own: mounted at busybox's /var, whichever started first could fill
+    # it, and Cowrie, without its directories, failed every session.
+    depends_on: [cowrie]
     volumes:
-      - cowrie-var:/var
+      - cowrie-var:/cowrie-var
     restart: unless-stopped
 
 volumes:

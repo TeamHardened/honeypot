@@ -20,16 +20,16 @@ Why they are built the way they are: [docs/design/honeypot-plan.md 🡽](https:/
 
 ## Setup
 
-1. **Put a honeypot's directory in a git repository of your own** (the projects role clones each project from git): `cowrie/` or `opencanary/`, as they are here, then change the disguise (Cowrie's host name and SSH banner, OpenCanary's `device.node_id`): the defaults are on every fingerprinting list.
-2. **Add its entry to `projects`** (`settings.yml`), with the Compose file for your engine: `docker-compose.podman.yml` on Podman (the default), `docker-compose.yml` on rootless Docker. The Podman file adds `pasta` networking: without it a container sees Podman's gateway address instead of the attacker's, and bans and alerts would be useless.
+1. **Fork this repository** (the projects role clones each project from git), then change the disguise in your fork (Cowrie's host name and SSH banner, OpenCanary's `device.node_id`): the defaults are on every fingerprinting list, so run this repository itself only to try it out.
+2. **Add its entry to `projects`** (`settings.yml`), with your fork's URL and the Compose file for your engine, in the honeypot's directory: `docker-compose.podman.yml` on Podman (the default), `docker-compose.yml` on rootless Docker. The host follows your fork's default branch (`branch:` names another, or a tag). The Podman file adds `pasta` networking: without it a container sees Podman's gateway address instead of the attacker's, and bans and alerts would be useless.
 3. **Run the playbook.** With `crowdsec_enabled`, CrowdSec bans from the honeypots' events.
 
 ```yaml
 projects:
   # Cowrie: public SSH on 22 (redirected to 8022, the container's 2222).
   - name: cowrie
-    repo: "https://git.example.com/you/cowrie.git"
-    compose_file: docker-compose.podman.yml    # docker-compose.yml on rootless Docker
+    repo: "https://git.example.com/you/honeypot.git"   # your fork
+    compose_file: cowrie/docker-compose.podman.yml    # cowrie/docker-compose.yml on rootless Docker
     exposed_to_attackers: true
     egress_ports: []          # nothing out...
     egress_dns: false         # ...not even DNS
@@ -40,8 +40,8 @@ projects:
 
   # OpenCanary: a tripwire on the VPN only (interfaces), alerting at once.
   - name: opencanary
-    repo: "https://git.example.com/you/opencanary.git"
-    compose_file: docker-compose.podman.yml
+    repo: "https://git.example.com/you/honeypot.git"   # your fork
+    compose_file: opencanary/docker-compose.podman.yml
     exposed_to_attackers: true
     egress_ports: []
     egress_dns: false
