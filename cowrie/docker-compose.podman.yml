@@ -65,7 +65,7 @@ services:
   # start and once a day: they hold what attackers typed, which can include
   # credentials stolen elsewhere. No network at all, the same files' owner.
   retention:
-    image: docker.io/library/busybox:1.37@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e
+    image: docker.io/library/busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
     network_mode: none
     read_only: true
     cap_drop: [ALL]
