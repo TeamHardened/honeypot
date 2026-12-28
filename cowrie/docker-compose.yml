@@ -10,7 +10,7 @@
 
 services:
   cowrie:
-    image: docker.io/cowrie/cowrie:3.1.2@sha256:019726c8deef20729162cda492d9385917b579c9ace6368e47e7566cd2491ba1
+    image: docker.io/cowrie/cowrie:3.1.13@sha256:fc0be12a90824fbda8d0b943a1402f23f75c001371b71b4021d7eef5fdbdddb6
     read_only: true
     cap_drop: [ALL]
     ports:
